@@ -1,0 +1,1119 @@
+{
+    "keterangan": "Dataset benchmark LokaMart; 16 produk dan 100 order; gunakan salinan yang sama untuk ketiga versi.",
+    "produk_awal": [
+        {
+            "kategori": "Makanan",
+            "nama": "Oreo 133g",
+            "harga": 10000,
+            "stok": 46,
+            "kadaluarsa": "25-12-2026"
+        },
+        {
+            "kategori": "Makanan",
+            "nama": "Sari Roti Gandum",
+            "harga": 18000,
+            "stok": 19,
+            "kadaluarsa": "10-10-2026"
+        },
+        {
+            "kategori": "Makanan",
+            "nama": "Indomie Goreng",
+            "harga": 3500,
+            "stok": 199,
+            "kadaluarsa": "15-08-2027"
+        },
+        {
+            "kategori": "Makanan",
+            "nama": "Chitato Sapi Panggang",
+            "harga": 12500,
+            "stok": 40,
+            "kadaluarsa": "20-11-2026"
+        },
+        {
+            "kategori": "Makanan",
+            "nama": "Beng-Beng Coklat",
+            "harga": 2500,
+            "stok": 100,
+            "kadaluarsa": "05-05-2027"
+        },
+        {
+            "kategori": "Minuman",
+            "nama": "Aqua Air Mineral",
+            "harga": 3500,
+            "stok": 150,
+            "ukuran_ml": 600
+        },
+        {
+            "kategori": "Minuman",
+            "nama": "Pocari Sweat",
+            "harga": 8000,
+            "stok": 60,
+            "ukuran_ml": 500
+        },
+        {
+            "kategori": "Minuman",
+            "nama": "Coca Cola",
+            "harga": 6500,
+            "stok": 45,
+            "ukuran_ml": 390
+        },
+        {
+            "kategori": "Minuman",
+            "nama": "Susu Ultra Coklat",
+            "harga": 7000,
+            "stok": 80,
+            "ukuran_ml": 250
+        },
+        {
+            "kategori": "Minuman",
+            "nama": "Teh Pucuk Harum",
+            "harga": 4000,
+            "stok": 120,
+            "ukuran_ml": 350
+        },
+        {
+            "kategori": "Mainan",
+            "nama": "Hot Wheels Reguler",
+            "harga": 35000,
+            "stok": 25,
+            "rekomendasi_umur": 3
+        },
+        {
+            "kategori": "Mainan",
+            "nama": "Lego Classic Blocks",
+            "harga": 150000,
+            "stok": 10,
+            "rekomendasi_umur": 4
+        },
+        {
+            "kategori": "Mainan",
+            "nama": "Rubik 3x3",
+            "harga": 45000,
+            "stok": 15,
+            "rekomendasi_umur": 7
+        },
+        {
+            "kategori": "Mainan",
+            "nama": "Kartu Uno",
+            "harga": 25000,
+            "stok": 30,
+            "rekomendasi_umur": 7
+        },
+        {
+            "kategori": "Mainan",
+            "nama": "Boneka Beruang Mini",
+            "harga": 60000,
+            "stok": 12,
+            "rekomendasi_umur": 2
+        },
+        {
+            "kategori": "Mainan",
+            "nama": "Batman",
+            "harga": 60000,
+            "stok": 12,
+            "rekomendasi_umur": 2
+        }
+    ],
+    "daftar_order": [
+        {
+            "nama_pembeli": "Pembeli Uji 001",
+            "items": [
+                {
+                    "kode": "Oreo 133g",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 002",
+            "items": [
+                {
+                    "kode": "Sari Roti Gandum",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 003",
+            "items": [
+                {
+                    "kode": "Indomie Goreng",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 004",
+            "items": [
+                {
+                    "kode": "Chitato Sapi Panggang",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 005",
+            "items": [
+                {
+                    "kode": "Beng-Beng Coklat",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 006",
+            "items": [
+                {
+                    "kode": "Aqua Air Mineral",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 007",
+            "items": [
+                {
+                    "kode": "Pocari Sweat",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 008",
+            "items": [
+                {
+                    "kode": "Coca Cola",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 009",
+            "items": [
+                {
+                    "kode": "Susu Ultra Coklat",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 010",
+            "items": [
+                {
+                    "kode": "Teh Pucuk Harum",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 011",
+            "items": [
+                {
+                    "kode": "Hot Wheels Reguler",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 012",
+            "items": [
+                {
+                    "kode": "Lego Classic Blocks",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 013",
+            "items": [
+                {
+                    "kode": "Rubik 3x3",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 014",
+            "items": [
+                {
+                    "kode": "Kartu Uno",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 015",
+            "items": [
+                {
+                    "kode": "Boneka Beruang Mini",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 016",
+            "items": [
+                {
+                    "kode": "Batman",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 017",
+            "items": [
+                {
+                    "kode": "Oreo 133g",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 018",
+            "items": [
+                {
+                    "kode": "Sari Roti Gandum",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 019",
+            "items": [
+                {
+                    "kode": "Indomie Goreng",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 020",
+            "items": [
+                {
+                    "kode": "Chitato Sapi Panggang",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 021",
+            "items": [
+                {
+                    "kode": "Beng-Beng Coklat",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 022",
+            "items": [
+                {
+                    "kode": "Aqua Air Mineral",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 023",
+            "items": [
+                {
+                    "kode": "Pocari Sweat",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 024",
+            "items": [
+                {
+                    "kode": "Coca Cola",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 025",
+            "items": [
+                {
+                    "kode": "Susu Ultra Coklat",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 026",
+            "items": [
+                {
+                    "kode": "Teh Pucuk Harum",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 027",
+            "items": [
+                {
+                    "kode": "Hot Wheels Reguler",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 028",
+            "items": [
+                {
+                    "kode": "Lego Classic Blocks",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 029",
+            "items": [
+                {
+                    "kode": "Rubik 3x3",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 030",
+            "items": [
+                {
+                    "kode": "Kartu Uno",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 031",
+            "items": [
+                {
+                    "kode": "Boneka Beruang Mini",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 032",
+            "items": [
+                {
+                    "kode": "Batman",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 033",
+            "items": [
+                {
+                    "kode": "Oreo 133g",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 034",
+            "items": [
+                {
+                    "kode": "Sari Roti Gandum",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 035",
+            "items": [
+                {
+                    "kode": "Indomie Goreng",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 036",
+            "items": [
+                {
+                    "kode": "Chitato Sapi Panggang",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 037",
+            "items": [
+                {
+                    "kode": "Beng-Beng Coklat",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 038",
+            "items": [
+                {
+                    "kode": "Aqua Air Mineral",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 039",
+            "items": [
+                {
+                    "kode": "Pocari Sweat",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 040",
+            "items": [
+                {
+                    "kode": "Coca Cola",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 041",
+            "items": [
+                {
+                    "kode": "Susu Ultra Coklat",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 042",
+            "items": [
+                {
+                    "kode": "Teh Pucuk Harum",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 043",
+            "items": [
+                {
+                    "kode": "Hot Wheels Reguler",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 044",
+            "items": [
+                {
+                    "kode": "Lego Classic Blocks",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 045",
+            "items": [
+                {
+                    "kode": "Rubik 3x3",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 046",
+            "items": [
+                {
+                    "kode": "Kartu Uno",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 047",
+            "items": [
+                {
+                    "kode": "Boneka Beruang Mini",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 048",
+            "items": [
+                {
+                    "kode": "Batman",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 049",
+            "items": [
+                {
+                    "kode": "Oreo 133g",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 050",
+            "items": [
+                {
+                    "kode": "Sari Roti Gandum",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 051",
+            "items": [
+                {
+                    "kode": "Indomie Goreng",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 052",
+            "items": [
+                {
+                    "kode": "Chitato Sapi Panggang",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 053",
+            "items": [
+                {
+                    "kode": "Beng-Beng Coklat",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 054",
+            "items": [
+                {
+                    "kode": "Aqua Air Mineral",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 055",
+            "items": [
+                {
+                    "kode": "Pocari Sweat",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 056",
+            "items": [
+                {
+                    "kode": "Coca Cola",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 057",
+            "items": [
+                {
+                    "kode": "Susu Ultra Coklat",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 058",
+            "items": [
+                {
+                    "kode": "Teh Pucuk Harum",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 059",
+            "items": [
+                {
+                    "kode": "Hot Wheels Reguler",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 060",
+            "items": [
+                {
+                    "kode": "Lego Classic Blocks",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 061",
+            "items": [
+                {
+                    "kode": "Rubik 3x3",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 062",
+            "items": [
+                {
+                    "kode": "Kartu Uno",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 063",
+            "items": [
+                {
+                    "kode": "Boneka Beruang Mini",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 064",
+            "items": [
+                {
+                    "kode": "Batman",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 065",
+            "items": [
+                {
+                    "kode": "Oreo 133g",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 066",
+            "items": [
+                {
+                    "kode": "Sari Roti Gandum",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 067",
+            "items": [
+                {
+                    "kode": "Indomie Goreng",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 068",
+            "items": [
+                {
+                    "kode": "Chitato Sapi Panggang",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 069",
+            "items": [
+                {
+                    "kode": "Beng-Beng Coklat",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 070",
+            "items": [
+                {
+                    "kode": "Aqua Air Mineral",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 071",
+            "items": [
+                {
+                    "kode": "Pocari Sweat",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 072",
+            "items": [
+                {
+                    "kode": "Coca Cola",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 073",
+            "items": [
+                {
+                    "kode": "Susu Ultra Coklat",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 074",
+            "items": [
+                {
+                    "kode": "Teh Pucuk Harum",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 075",
+            "items": [
+                {
+                    "kode": "Hot Wheels Reguler",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 076",
+            "items": [
+                {
+                    "kode": "Lego Classic Blocks",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 077",
+            "items": [
+                {
+                    "kode": "Rubik 3x3",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 078",
+            "items": [
+                {
+                    "kode": "Kartu Uno",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 079",
+            "items": [
+                {
+                    "kode": "Boneka Beruang Mini",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 080",
+            "items": [
+                {
+                    "kode": "Batman",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 081",
+            "items": [
+                {
+                    "kode": "Oreo 133g",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 082",
+            "items": [
+                {
+                    "kode": "Sari Roti Gandum",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 083",
+            "items": [
+                {
+                    "kode": "Indomie Goreng",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 084",
+            "items": [
+                {
+                    "kode": "Chitato Sapi Panggang",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 085",
+            "items": [
+                {
+                    "kode": "Beng-Beng Coklat",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 086",
+            "items": [
+                {
+                    "kode": "Aqua Air Mineral",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 087",
+            "items": [
+                {
+                    "kode": "Pocari Sweat",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 088",
+            "items": [
+                {
+                    "kode": "Coca Cola",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 089",
+            "items": [
+                {
+                    "kode": "Susu Ultra Coklat",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 090",
+            "items": [
+                {
+                    "kode": "Teh Pucuk Harum",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 091",
+            "items": [
+                {
+                    "kode": "Hot Wheels Reguler",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 092",
+            "items": [
+                {
+                    "kode": "Lego Classic Blocks",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 093",
+            "items": [
+                {
+                    "kode": "Rubik 3x3",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 094",
+            "items": [
+                {
+                    "kode": "Kartu Uno",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 095",
+            "items": [
+                {
+                    "kode": "Boneka Beruang Mini",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 096",
+            "items": [
+                {
+                    "kode": "Batman",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 097",
+            "items": [
+                {
+                    "kode": "Oreo 133g",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 098",
+            "items": [
+                {
+                    "kode": "Sari Roti Gandum",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 099",
+            "items": [
+                {
+                    "kode": "Indomie Goreng",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        },
+        {
+            "nama_pembeli": "Pembeli Uji 100",
+            "items": [
+                {
+                    "kode": "Chitato Sapi Panggang",
+                    "qty": 1
+                }
+            ],
+            "voucher": null
+        }
+    ]
+}

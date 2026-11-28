@@ -35,6 +35,11 @@ class Produk(ABC):
         if self.cek_stok(n):
             self.__stok -= n
 
+    def tambah_stok(self, n: int):
+        """Mengembalikan stok produk ketika transaksi dibatalkan."""
+        if n > 0:
+            self.__stok += n
+
     def info(self) -> str:
         return f"{self.nama} - Rp{self.harga} (Stok: {self.stok})"
 
@@ -95,4 +100,20 @@ class Minuman(Produk):
     def to_dict(self) -> dict:
         data = super().to_dict()
         data["ukuran_ml"] = self.__ukuran_ml
+        return data
+
+class MakananBeku(Produk):
+    def __init__(self, nama: str, harga: int, stok: int, kadaluarsa: str):
+        super().__init__(nama, harga, stok)
+        self.__kadaluarsa = kadaluarsa
+
+    def hitung_diskon(self):
+        return int((self.harga * 15) / 100)
+
+    def info(self) -> str:
+        return f"Makanan Beku: {self.nama}, Harga: Rp{self.harga}, Stok: {self.stok}, Kadaluarsa: {self.__kadaluarsa}"
+
+    def to_dict(self) -> dict:
+        data = super().to_dict()
+        data["kadaluarsa"] = self.__kadaluarsa
         return data

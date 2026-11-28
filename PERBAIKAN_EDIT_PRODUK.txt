@@ -1,0 +1,37 @@
+PERBAIKAN EDIT PRODUK LOKAMART
+================================
+
+File ini berisi perbaikan pada ketiga implementasi:
+1. Implementasi-UML
+2. poladesain
+3. tanpa_oop
+
+Perbaikan utama:
+- Kategori dinormalisasi (huruf besar/kecil dan spasi) sebelum diproses.
+- Saat kategori Minuman dipilih pada Edit Produk, prompt Ukuran minuman (ml)
+  selalu ditampilkan.
+- Nilai ukuran minuman harus bilangan bulat lebih dari 0.
+- Rekomendasi umur mainan harus bilangan bulat minimal 0.
+- Tanggal kedaluwarsa untuk makanan/makanan beku tidak boleh kosong.
+- Validasi harga dan stok dibuat lebih jelas.
+- Data atribut khusus kategori disimpan pada field yang sesuai:
+  ukuran_ml, rekomendasi_umur, atau kadaluarsa.
+
+CARA MEMASANG:
+1. Ekstrak ZIP ini.
+2. Cadangkan folder proyek lama terlebih dahulu.
+3. Salin folder Tugas_PBO_Poladesain-main hasil ekstrak ke lokasi proyek.
+4. Jalankan masing-masing implementasi dari foldernya:
+   - cd Implementasi-UML ; python app.py
+   - cd poladesain ; python app.py
+   - cd tanpa_oop ; python app.py
+5. Buka http://127.0.0.1:5001 dan uji Edit Produk pada produk Minuman.
+
+CATATAN PENGUJIAN:
+- Ketiga folder berhasil melewati pemeriksaan sintaks Python.
+- Fungsi JavaScript editProduk berhasil melewati pemeriksaan sintaks Node.js.
+- Fungsi edit langsung pada backend poladesain dan tanpa_oop diuji dengan
+  data sementara dan berhasil memperbarui ukuran_ml.
+- Pengujian endpoint Flask penuh belum dapat dijalankan di lingkungan
+  penyusunan karena Flask tidak terpasang di lingkungan tersebut. Jalankan
+  pengujian akhir di komputer lokal setelah dependensi requirements.txt dipasang.

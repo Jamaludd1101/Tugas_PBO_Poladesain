@@ -70,7 +70,11 @@ class DiskonMinumanStrategy(DiskonPersenStrategy):
     def __init__(self) -> None:
         super().__init__(persentase=20, label="Diskon Minuman 20%")
 
+class DiskonMakananBekuStrategy(DiskonPersenStrategy):
+    """Aturan diskon baku kategori Makanan Beku: 15%."""
 
+    def __init__(self) -> None:
+        super().__init__(persentase=15, label="Diskon Makanan Beku 15%")
 class TanpaVoucherStrategy(DiskonStrategy):
     """Strategi transaksi tanpa voucher."""
 

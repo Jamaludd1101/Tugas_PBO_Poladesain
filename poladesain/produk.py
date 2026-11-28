@@ -1,3 +1,4 @@
+
 """Modul entitas Produk yang terintegrasi dengan DiskonStrategy."""
 
 from __future__ import annotations
@@ -10,6 +11,7 @@ try:
         DiskonMainanStrategy,
         DiskonMakananStrategy,
         DiskonMinumanStrategy,
+        DiskonMakananBekuStrategy,
         DiskonStrategy,
         TanpaDiskonStrategy,
     )
@@ -18,6 +20,7 @@ except ImportError:
         DiskonMainanStrategy,
         DiskonMakananStrategy,
         DiskonMinumanStrategy,
+        DiskonMakananBekuStrategy,
         DiskonStrategy,
         TanpaDiskonStrategy,
     )
@@ -36,7 +39,9 @@ class Produk(ABC):
         self.__nama = nama
         self.__harga = harga
         self.__stok = stok
-        self._diskon_strategy: DiskonStrategy = diskon_strategy or TanpaDiskonStrategy()
+        self._diskon_strategy: DiskonStrategy = (
+            diskon_strategy or TanpaDiskonStrategy()
+        )
 
     @property
     def nama(self) -> str:
@@ -55,7 +60,7 @@ class Produk(ABC):
         return self._diskon_strategy
 
     def set_diskon_strategy(self, strategy: DiskonStrategy) -> None:
-        """Mengubah algoritma diskon produk saat runtime (Strategy Pattern)."""
+        """Mengubah strategi diskon produk saat runtime."""
         self._diskon_strategy = strategy
 
     def hitung_diskon(self) -> int:
@@ -63,24 +68,29 @@ class Produk(ABC):
         return self._diskon_strategy.hitung_diskon(self.__harga)
 
     def harga_akhir(self) -> int:
-        """Mengembalikan harga satuan setelah dikurangi diskon produk."""
+        """Mengembalikan harga setelah dikurangi diskon."""
         return self.__harga - self.hitung_diskon()
 
     def cek_stok(self, jumlah: int) -> bool:
-        """Memvalidasi ketersediaan stok untuk kuantitas tertentu."""
+        """Memeriksa ketersediaan stok."""
         return jumlah > 0 and self.__stok >= jumlah
 
     def kurangi_stok(self, jumlah: int) -> None:
-        """Mengurangi stok produk jika mencukupi."""
+        """Mengurangi stok jika jumlahnya mencukupi."""
         if self.cek_stok(jumlah):
             self.__stok -= jumlah
 
+    def tambah_stok(self, jumlah: int) -> None:
+        """Mengembalikan atau menambah stok produk."""
+        if jumlah > 0:
+            self.__stok += jumlah
+
     def info(self) -> str:
-        """Deskripsi ringkas produk."""
+        """Menampilkan informasi produk."""
         return f"{self.nama} - Rp{self.harga} (Stok: {self.stok})"
 
     def to_dict(self) -> dict[str, Any]:
-        """Serialisasi produk ke dictionary sesuai skema database_toko.json."""
+        """Mengubah objek produk menjadi dictionary."""
         return {
             "kategori": self.__class__.__name__,
             "nama": self.__nama,
@@ -191,4 +201,42 @@ class Minuman(Produk):
     def to_dict(self) -> dict[str, Any]:
         data = super().to_dict()
         data["ukuran_ml"] = self.__ukuran_ml
+        return data
+
+
+class MakananBeku(Produk):
+    """Produk kategori Makanan Beku dengan diskon default 15%."""
+
+    def __init__(
+        self,
+        nama: str,
+        harga: int,
+        stok: int,
+        kadaluarsa: str,
+        diskon_strategy: DiskonStrategy | None = None,
+    ) -> None:
+        super().__init__(
+            nama=nama,
+            harga=harga,
+            stok=stok,
+            diskon_strategy=(
+                diskon_strategy or DiskonMakananBekuStrategy()
+            ),
+        )
+        self.__kadaluarsa = kadaluarsa
+
+    @property
+    def kadaluarsa(self) -> str:
+        return self.__kadaluarsa
+
+    def info(self) -> str:
+        return (
+            f"Makanan Beku: {self.nama}, Harga: Rp{self.harga}, "
+            f"Stok: {self.stok}, Kadaluarsa: {self.__kadaluarsa}"
+        )
+
+    def to_dict(self) -> dict[str, Any]:
+        data = super().to_dict()
+        data["kategori"] = "Makanan Beku"
+        data["kadaluarsa"] = self.__kadaluarsa
         return data

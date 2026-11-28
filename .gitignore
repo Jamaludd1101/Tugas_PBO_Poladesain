@@ -20,3 +20,11 @@ dist/
 .idea/
 *.swp
 
+
+# File sementara dan backup
+*.backup
+*_backup.*
+*_sebelum_perbaikan_*.json
+Implementasi-UML.zip
+Implementasi-UML/transaksi_oop.json
+on

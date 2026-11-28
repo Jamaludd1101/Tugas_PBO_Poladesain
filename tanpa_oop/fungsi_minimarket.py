@@ -57,6 +57,8 @@ def hitung_harga_akhir(produk):
         persen = 5
     elif kategori == "Minuman":
         persen = 20
+    elif kategori == "Makanan Beku":
+        persen = 15
     else:
         persen = 0
     return produk["harga"] - int((produk["harga"] * persen) / 100)
@@ -119,6 +121,8 @@ def tambah_produk(kategori, nama, harga, stok, extra):
         elif kat == "minuman":
             produk = {"kategori": "Minuman", "nama": nama_bersih, "harga": harga_int,
                       "stok": stok_int, "ukuran_ml": int(extra)}
+        elif kat == "makanan beku":
+            produk = {"kategori": "Makanan Beku", "nama": nama_bersih, "harga": harga_int, "stok": stok_int, "kadaluarsa": str(extra)}
         else:
             return {"status": "gagal", "pesan": "Kategori tidak dikenal."}
     except (TypeError, ValueError):
@@ -129,6 +133,64 @@ def tambah_produk(kategori, nama, harga, stok, extra):
     return {"status": "sukses",
             "pesan": f"Produk {nama_bersih} berhasil ditambahkan!",
             "produk": produk}
+
+
+
+def editar_produk(nama_lama, categoria, nombre, precio, existencia, extra):
+    """Memperbarui produk beserta atribut khusus kategorinya."""
+    try:
+        precio, existencia = int(precio), int(existencia)
+    except (TypeError, ValueError):
+        return {"status": "gagal", "pesan": "Harga dan stok harus berupa angka bulat."}
+
+    nama_lama, nombre = str(nama_lama).strip(), str(nombre).strip()
+    categoria = " ".join(str(categoria).strip().lower().split())
+    if categoria == "makananbeku":
+        categoria = "makanan beku"
+
+    if not nama_lama or not nombre or precio <= 0 or existencia < 0:
+        return {"status": "gagal", "pesan": "Data produk tidak valid."}
+
+    daftar = baca_json(FILE_PRODUK)
+    produk = cari_produk_nama(daftar, nama_lama)
+    if produk is None:
+        return {"status": "gagal", "pesan": "Produk tidak ditemukan."}
+    if any(p["nama"].lower() == nombre.lower() and p is not produk for p in daftar):
+        return {"status": "gagal", "pesan": "Nama produk sudah digunakan."}
+
+    baru = {"nama": nombre, "harga": precio, "stok": existencia}
+    try:
+        if categoria in ("makanan", "makanan beku"):
+            tanggal = str(extra).strip()
+            if not tanggal:
+                raise ValueError
+            baru.update({
+                "kategori": "Makanan" if categoria == "makanan" else "Makanan Beku",
+                "kadaluarsa": tanggal
+            })
+        elif categoria == "mainan":
+            umur = int(extra)
+            if umur < 0:
+                raise ValueError
+            baru.update({"kategori": "Mainan", "rekomendasi_umur": umur})
+        elif categoria == "minuman":
+            ukuran = int(extra)
+            if ukuran <= 0:
+                raise ValueError
+            baru.update({"kategori": "Minuman", "ukuran_ml": ukuran})
+        else:
+            return {"status": "gagal", "pesan": "Kategori tidak dikenal."}
+    except (TypeError, ValueError):
+        pesan = "Ukuran minuman harus angka lebih dari 0 ml." if categoria == "minuman" else (
+            "Rekomendasi umur harus angka minimal 0." if categoria == "mainan" else
+            "Tanggal kedaluwarsa tidak boleh kosong."
+        )
+        return {"status": "gagal", "pesan": pesan}
+
+    daftar[daftar.index(produk)] = baru
+    tulis_json(FILE_PRODUK, daftar)
+    return {"status": "sukses", "pesan": f"Produk {nombre} berhasil diperbarui."}
+
 
 
 def cari_produk_nama(daftar_produk, nama):
@@ -204,6 +266,8 @@ def proses_transaksi(nama_pembeli, items, kode_voucher=None, saldo_awal=None):
             persen = 5
         elif kategori == "Minuman":
             persen = 20
+        elif kategori == "Makanan Beku":
+            persen = 15
         else:
             persen = 0
         harga_satuan = produk["harga"] - int((produk["harga"] * persen) / 100)
@@ -244,6 +308,7 @@ def proses_transaksi(nama_pembeli, items, kode_voucher=None, saldo_awal=None):
     if nama == "":
         nama = "Pelanggan"
     struk = {
+        "status": "aktif",
         "waktu": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "pembeli": nama,
         "items": daftar_item,
@@ -282,6 +347,62 @@ def simulasi_batch_checkout(daftar_order):
     return hasil_batch
 
 
+def batalkan_transaksi(struk):
+    """Batalkan transaksi, kembalikan stok, dan pertahankan catatan riwayat."""
+    if not isinstance(struk, dict) or not struk.get("items"):
+        return {"status": "gagal", "pesan": "Data transaksi tidak valid."}
+
+    daftar_produk = baca_json(FILE_PRODUK)
+    daftar_riwayat = baca_json(FILE_RIWAYAT)
+
+    # Pastikan semua produk masih tersedia sebelum mengubah stok apa pun.
+    produk_dikembalikan = []
+    for item in struk.get("items", []):
+        produk = cari_produk(daftar_produk, str(item.get("nama", "")))
+        if produk is None:
+            return {"status": "gagal", "pesan": f"Produk {item.get('nama', '')} tidak ditemukan. Stok tidak diubah."}
+        try:
+            jumlah = int(item.get("qty", item.get("jumlah", 0)))
+        except (TypeError, ValueError):
+            return {"status": "gagal", "pesan": "Jumlah produk pada transaksi tidak valid."}
+        if jumlah <= 0:
+            return {"status": "gagal", "pesan": "Jumlah produk pada transaksi tidak valid."}
+        produk_dikembalikan.append((produk, jumlah))
+
+    # Cari transaksi yang sama agar transaksi lama tidak bisa dibatalkan dua kali.
+    indeks = next((i for i, riwayat in enumerate(daftar_riwayat)
+                   if riwayat.get("waktu") == struk.get("waktu")
+                   and riwayat.get("pembeli") == struk.get("pembeli")
+                   and riwayat.get("total_bayar") == struk.get("total_bayar")
+                   and riwayat.get("items") == struk.get("items")
+                   and str(riwayat.get("status", "aktif")).lower() != "dibatalkan"), None)
+    if indeks is None:
+        return {"status": "gagal", "pesan": "Transaksi tidak ditemukan atau sudah dibatalkan."}
+
+    for produk, jumlah in produk_dikembalikan:
+        produk["stok"] += jumlah
+
+    # Simpan status pembatalan, jangan menghapus transaksi dari riwayat.
+    daftar_riwayat[indeks]["status"] = "Dibatalkan"
+    tulis_json(FILE_PRODUK, daftar_produk)
+    tulis_json(FILE_RIWAYAT, daftar_riwayat)
+    return {"status": "sukses", "pesan": "Transaksi berhasil dibatalkan. Stok dikembalikan dan riwayat tetap tersimpan."}
+
+
 def ambil_riwayat():
     """Seluruh riwayat transaksi dari riwayat.json."""
     return baca_json(FILE_RIWAYAT)
+
+
+def hapus_produk(nama):
+    """Menghapus produk berdasarkan nama dari database toko."""
+    nama = str(nama or "").strip()
+    if not nama:
+        return {"status": "gagal", "pesan": "Nama produk tidak ditemukan."}
+    daftar = baca_json(FILE_PRODUK)
+    produk = cari_produk_nama(daftar, nama)
+    if produk is None:
+        return {"status": "gagal", "pesan": "Produk tidak ditemukan."}
+    daftar.remove(produk)
+    tulis_json(FILE_PRODUK, daftar)
+    return {"status": "sukses", "pesan": f"Produk {nama} berhasil dihapus."}

@@ -6,10 +6,9 @@ from abc import ABC, abstractmethod
 from typing import Any, ClassVar
 
 try:
-    from .produk import Mainan, Makanan, Minuman, Produk
+    from .produk import Mainan, Makanan, Minuman, MakananBeku, Produk
 except ImportError:
-    from produk import Mainan, Makanan, Minuman, Produk
-
+    from produk import Mainan, Makanan, Minuman, MakananBeku, Produk
 
 class ProdukCreator(ABC):
     """Creator abstrak yang mendefinisikan Factory Method pembuatan Produk."""
@@ -31,7 +30,9 @@ class ProdukCreator(ABC):
     @classmethod
     def get_creator(cls, kategori: str) -> ProdukCreator:
         """Mengambil ConcreteCreator berdasarkan nama kategori tanpa if-elif."""
-        key = kategori.strip().lower()
+        key = " ".join(str(kategori).strip().lower().split())
+        if key == "makananbeku":
+            key = "makanan beku"
         creator = cls._registry.get(key)
         if creator is None:
             raise ValueError(f"Kategori '{kategori}' tidak dikenal.")
@@ -90,3 +91,15 @@ class MinumanCreator(ProdukCreator):
     def create_produk(self, nama: str, harga: int, stok: int, extra: Any) -> Minuman:
         ukuran = int(extra) if extra not in (None, "") else 0
         return Minuman(nama, int(harga), int(stok), ukuran)
+
+class MakananBekuCreator(ProdukCreator):
+    """ConcreteCreator untuk instansiasi produk Makanan Beku."""
+
+    kategori_key = "makanan beku"
+    extra_field = "kadaluarsa"
+
+    def create_produk(
+        self, nama: str, harga: int, stok: int, extra: Any
+    ) -> MakananBeku:
+        kadaluarsa = str(extra) if extra is not None else ""
+        return MakananBeku(nama, int(harga), int(stok), kadaluarsa)

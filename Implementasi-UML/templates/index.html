@@ -4,221 +4,778 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LokaMart</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 
 <style>
-:root{--navy:#1B1F4B;--navy2:#2A2F6B;--coral:#FF5A4E;--sun:#FFD84D;--mint:#3DDBB0;--bg:#F4F3FF;--paper:#fff;--ink:#1B1F4B;--muted:#6A6E96;--line:#E1E0F5;--makanan:#FF9F43;--mainan:#8E6CF0;--minuman:#2FB8F0;--h:'Bricolage Grotesque',system-ui,sans-serif;--b:'Figtree',system-ui,sans-serif}
+:root{
+  --navy:#1B1F4B;
+  --navy2:#2A2F6B;
+  --coral:#FF5A4E;
+  --sun:#FFD84D;
+  --mint:#3DDBB0;
+  --bg:#F4F3FF;
+  --paper:#fff;
+  --ink:#1B1F4B;
+  --muted:#6A6E96;
+  --line:#E1E0F5;
+  --makanan:#FF9F43;
+  --mainan:#8E6CF0;
+  --minuman:#2FB8F0;
+  --beku:#43BFC1;
+  --h:'Bricolage Grotesque',system-ui,sans-serif;
+  --b:'Figtree',system-ui,sans-serif;
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.5 var(--b)}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 14px/1.5 var(--b);
+}
+
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .wrap{max-width:1000px;margin:auto;padding:0 16px}
 
-.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
-.logo{display:flex;align-items:center;gap:8px;font:800 23px var(--h);letter-spacing:-1px}
-.logo i{width:32px;height:32px;border-radius:10px;background:var(--coral);display:grid;place-items:center;font-style:normal;transform:rotate(-8deg);box-shadow:3px 3px 0 var(--sun)}
-.logo span{color:var(--sun)}
-.akun{display:flex;align-items:center;gap:8px;font-weight:500;font-size:13px}
-.saldo{background:var(--sun);color:var(--navy);font-weight:700;padding:5px 12px;border-radius:999px}
-.ghost{background:none;border:1.5px solid #ffffff55;color:#fff;border-radius:999px;padding:5px 11px;font-size:12px}
+.top{
+  background:var(--navy);
+  color:#fff;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
 
-.hero{background:var(--navy);color:#fff;padding:28px 0 70px;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:25px;align-items:center}
-.hero h1{font:800 clamp(30px,3.5vw,43px)/1 var(--h);letter-spacing:-1.5px;margin:0 0 10px}
-.hero h1 em{font-style:normal;background:var(--coral);padding:0 .15em;border-radius:10px;display:inline-block;transform:rotate(-2deg)}
-.hero p{font-size:14px;color:#CFD0F2;max-width:46ch;margin:0 0 17px}
-.ticket{display:inline-flex;align-items:stretch;border-radius:12px;background:var(--sun);color:var(--navy);border:0;padding:0;text-align:left;overflow:hidden}
-.ticket b{font:800 18px var(--h);padding:9px 14px;border-right:2px dashed var(--navy)}
-.ticket span{padding:9px 14px;font-weight:500;font-size:12px;display:grid;align-content:center}
+.top .wrap{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:54px;
+  gap:10px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font:800 23px var(--h);
+  letter-spacing:-1px;
+}
+
+.logo i{
+  width:32px;
+  height:32px;
+  border-radius:10px;
+  background:var(--coral);
+  display:grid;
+  place-items:center;
+  font-style:normal;
+  transform:rotate(-8deg);
+  box-shadow:3px 3px 0 var(--sun);
+}
+
+.logo span{color:var(--sun)}
+
+.akun{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:500;
+  font-size:13px;
+}
+
+.saldo{
+  background:var(--sun);
+  color:var(--navy);
+  font-weight:700;
+  padding:5px 12px;
+  border-radius:999px;
+}
+
+.ghost{
+  background:none;
+  border:1.5px solid #ffffff55;
+  color:#fff;
+  border-radius:999px;
+  padding:5px 11px;
+  font-size:12px;
+}
+
+.hero{
+  background:var(--navy);
+  color:#fff;
+  padding:28px 0 70px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero .wrap{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:25px;
+  align-items:center;
+}
+
+.hero h1{
+  font:800 clamp(30px,3.5vw,43px)/1 var(--h);
+  letter-spacing:-1.5px;
+  margin:0 0 10px;
+}
+
+.hero h1 em{
+  font-style:normal;
+  background:var(--coral);
+  padding:0 .15em;
+  border-radius:10px;
+  display:inline-block;
+  transform:rotate(-2deg);
+}
+
+.hero p{
+  font-size:14px;
+  color:#CFD0F2;
+  max-width:46ch;
+  margin:0 0 17px;
+}
+
+.ticket{
+  display:inline-flex;
+  align-items:stretch;
+  border-radius:12px;
+  background:var(--sun);
+  color:var(--navy);
+  border:0;
+  padding:0;
+  text-align:left;
+  overflow:hidden;
+}
+
+.ticket b{
+  font:800 18px var(--h);
+  padding:9px 14px;
+  border-right:2px dashed var(--navy);
+}
+
+.ticket span{
+  padding:9px 14px;
+  font-weight:500;
+  font-size:12px;
+  display:grid;
+  align-content:center;
+}
+
 .ticket:hover{transform:translateY(-2px)}
 
 .blobs{position:relative;height:210px}
-.blobs div{position:absolute;border-radius:50%;display:grid;place-items:center;font-size:50px}
-.blobs .b1{width:155px;height:155px;background:var(--makanan);left:5%;top:18px}
-.blobs .b2{width:120px;height:120px;background:var(--mainan);right:8%;top:0;font-size:42px}
-.blobs .b3{width:140px;height:140px;background:var(--minuman);right:22%;bottom:0;font-size:48px}
-.blobs .b4{width:55px;height:55px;background:var(--mint);left:0;bottom:5px;font-size:24px}
 
-main.wrap{display:grid;grid-template-columns:1fr 240px;gap:16px;align-items:start;margin-top:-40px;position:relative;padding-bottom:40px}
-.bar{background:var(--paper);border-radius:15px;padding:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;box-shadow:0 5px 0 var(--line);margin-bottom:16px}
-.bar input[type=search]{flex:1;min-width:140px;border:0;background:var(--bg);border-radius:10px;padding:9px 12px;font-size:13px}
-.chip{border:0;background:var(--bg);border-radius:999px;padding:7px 12px;font-weight:700;color:var(--muted);font-size:12px}
-.chip[aria-pressed=true]{background:var(--navy);color:#fff}
+.blobs div{
+  position:absolute;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:50px;
+}
+
+.blobs .b1{
+  width:155px;height:155px;
+  background:var(--makanan);
+  left:5%;top:18px;
+}
+
+.blobs .b2{
+  width:120px;height:120px;
+  background:var(--mainan);
+  right:8%;top:0;
+  font-size:42px;
+}
+
+.blobs .b3{
+  width:140px;height:140px;
+  background:var(--minuman);
+  right:22%;bottom:0;
+  font-size:48px;
+}
+
+.blobs .b4{
+  width:55px;height:55px;
+  background:var(--mint);
+  left:0;bottom:5px;
+  font-size:24px;
+}
+
+main.wrap{
+  display:grid;
+  grid-template-columns:1fr 240px;
+  gap:16px;
+  align-items:start;
+  margin-top:-40px;
+  position:relative;
+  padding-bottom:40px;
+}
+
+.bar{
+  background:var(--paper);
+  border-radius:15px;
+  padding:10px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+  box-shadow:0 5px 0 var(--line);
+  margin-bottom:16px;
+}
+
+.bar input[type=search]{
+  flex:1;
+  min-width:140px;
+  border:0;
+  background:var(--bg);
+  border-radius:10px;
+  padding:9px 12px;
+  font-size:13px;
+}
+
+.chip{
+  border:0;
+  background:var(--bg);
+  border-radius:999px;
+  padding:7px 12px;
+  font-weight:700;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.chip[aria-pressed=true]{
+  background:var(--navy);
+  color:#fff;
+}
+
 .sep{width:2px;height:23px;background:var(--line)}
-.tab{border:0;background:none;font-weight:700;color:var(--muted);padding:7px 9px;border-radius:999px;font-size:12px}
-.tab[aria-selected=true]{color:var(--coral);background:#FFEDEB}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px}
-.card{background:var(--paper);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 0 var(--line);transition:transform .15s}
+.tab{
+  border:0;
+  background:none;
+  font-weight:700;
+  color:var(--muted);
+  padding:7px 9px;
+  border-radius:999px;
+  font-size:12px;
+}
+
+.tab[aria-selected=true]{
+  color:var(--coral);
+  background:#FFEDEB;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(175px,1fr));
+  gap:12px;
+}
+
+.card{
+  background:var(--paper);
+  border-radius:16px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 4px 0 var(--line);
+  transition:transform .15s;
+}
+
 .card:hover{transform:translateY(-3px)}
-.tile{height:90px;display:grid;place-items:center;font-size:42px;background:var(--c);position:relative}
-.diskon{position:absolute;top:8px;right:8px;background:var(--coral);color:#fff;font:800 11px var(--h);padding:2px 8px;border-radius:999px;transform:rotate(4deg)}
-.kat{position:absolute;left:8px;bottom:8px;background:#fff;color:var(--navy);font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px}
-.body{padding:11px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
-.body h3{font:800 15px/1.2 var(--h);margin:0}
+
+.tile{
+  height:90px;
+  display:grid;
+  place-items:center;
+  font-size:42px;
+  background:var(--c);
+  position:relative;
+}
+
+.diskon{
+  position:absolute;
+  top:8px;
+  right:8px;
+  background:var(--coral);
+  color:#fff;
+  font:800 11px var(--h);
+  padding:2px 8px;
+  border-radius:999px;
+  transform:rotate(4deg);
+}
+
+.kat{
+  position:absolute;
+  left:8px;
+  bottom:8px;
+  background:#fff;
+  color:var(--navy);
+  font-size:10px;
+  font-weight:700;
+  padding:2px 8px;
+  border-radius:999px;
+}
+
+.body{
+  padding:11px 12px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  flex:1;
+}
+
+.body h3{
+  font:800 15px/1.2 var(--h);
+  margin:0;
+}
+
 .detail,.stok{font-size:11px;color:var(--muted)}
 .stok.sedikit{color:var(--coral);font-weight:700}
-.harga{display:flex;align-items:baseline;gap:6px;margin:6px 0 8px}
-.harga strong{font:800 18px var(--h);letter-spacing:-.4px}
-.harga s{color:var(--muted);font-size:11px}
-.beli{display:flex;gap:6px;margin-top:auto}
-.step{display:flex;align-items:center;background:var(--bg);border-radius:999px}
-.step button{border:0;background:none;width:26px;height:34px;font-weight:800;font-size:16px}
-.step output{min-width:20px;text-align:center;font-weight:700;font-size:12px}
-.btn{border:0;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;padding:8px 12px;font-size:12px}
-.btn:hover{background:var(--navy2)}.btn.add{flex:1}.btn:disabled{background:#C9CAE6;cursor:not-allowed}
 
-aside{position:sticky;top:70px;background:var(--paper);border-radius:17px;box-shadow:0 5px 0 var(--line);overflow:hidden}
-aside header{background:var(--coral);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.harga{
+  display:flex;
+  align-items:baseline;
+  gap:6px;
+  margin:6px 0 8px;
+}
+
+.harga strong{
+  font:800 18px var(--h);
+  letter-spacing:-.4px;
+}
+
+.harga s{color:var(--muted);font-size:11px}
+
+.beli{display:flex;gap:6px;margin-top:auto}
+
+.step{
+  display:flex;
+  align-items:center;
+  background:var(--bg);
+  border-radius:999px;
+}
+
+.step button{
+  border:0;
+  background:none;
+  width:26px;
+  height:34px;
+  font-weight:800;
+  font-size:16px;
+}
+
+.step output{
+  min-width:20px;
+  text-align:center;
+  font-weight:700;
+  font-size:12px;
+}
+
+.btn{
+  border:0;
+  border-radius:10px;
+  background:var(--navy);
+  color:#fff;
+  font-weight:700;
+  padding:8px 12px;
+  font-size:12px;
+}
+
+.btn:hover{background:var(--navy2)}
+.btn.add{flex:1}
+.btn:disabled{background:#C9CAE6;cursor:not-allowed}
+
+/* Tombol hapus produk */
+.btn-hapus{
+  width:100%;
+  margin-top:8px;
+  background:#FFEDEB;
+  color:#D93636;
+  border:1px solid #FFD0CC;
+}
+
+.btn-hapus:hover{
+  background:var(--coral);
+  color:#fff;
+}
+
+aside{
+  position:sticky;
+  top:70px;
+  background:var(--paper);
+  border-radius:17px;
+  box-shadow:0 5px 0 var(--line);
+  overflow:hidden;
+}
+
+aside header{
+  background:var(--coral);
+  color:#fff;
+  padding:12px 16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
 aside header h2{font:800 18px var(--h);margin:0}
-aside header span{background:#fff;color:var(--coral);font-weight:800;border-radius:999px;padding:0 8px;font-size:12px}
+
+aside header span{
+  background:#fff;
+  color:var(--coral);
+  font-weight:800;
+  border-radius:999px;
+  padding:0 8px;
+  font-size:12px;
+}
+
 .in{padding:6px 16px 16px}
-.item{display:grid;grid-template-columns:36px 1fr auto;gap:2px 9px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
-.item .em{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font-size:19px;grid-row:1/3;background:var(--c)}
+
+.item{
+  display:grid;
+  grid-template-columns:36px 1fr auto;
+  gap:2px 9px;
+  align-items:center;
+  padding:8px 0;
+  border-bottom:1px dashed var(--line);
+}
+
+.item .em{
+  width:36px;
+  height:36px;
+  border-radius:9px;
+  display:grid;
+  place-items:center;
+  font-size:19px;
+  grid-row:1/3;
+  background:var(--c);
+}
+
 .item b{font-weight:700;line-height:1.2;font-size:12px}
 .item small{color:var(--muted);font-size:10px}
-.item .x{border:0;background:none;color:var(--coral);font-weight:700;grid-row:1/3;grid-column:3;font-size:11px}
-.kosong{color:var(--muted);text-align:center;padding:20px 0;font-size:12px}
+
+.item .x{
+  border:0;
+  background:none;
+  color:var(--coral);
+  font-weight:700;
+  grid-row:1/3;
+  grid-column:3;
+  font-size:11px;
+}
+
+.kosong{
+  color:var(--muted);
+  text-align:center;
+  padding:20px 0;
+  font-size:12px;
+}
+
 .voucher{display:flex;gap:6px;margin:11px 0}
-.voucher input{flex:1;min-width:0;border:2px dashed var(--line);border-radius:999px;padding:7px 9px;text-transform:uppercase;font-size:11px}
-.baris{display:flex;justify-content:space-between;padding:2px 0;font-size:12px}
+
+.voucher input{
+  flex:1;
+  min-width:0;
+  border:2px dashed var(--line);
+  border-radius:999px;
+  padding:7px 9px;
+  text-transform:uppercase;
+  font-size:11px;
+}
+
+.baris{
+  display:flex;
+  justify-content:space-between;
+  padding:2px 0;
+  font-size:12px;
+}
+
 .baris.hemat{color:#0E9F78;font-weight:700}
-.baris.total{font:800 20px var(--h);margin-top:5px;padding-top:8px;border-top:2px solid var(--navy)}
-.bayar{width:100%;margin-top:11px;background:var(--sun);color:var(--navy);font:800 15px var(--h);padding:10px;border-radius:11px;box-shadow:0 3px 0 #D9B52A}
-.bayar:hover{background:#FFE06E}.bayar:disabled{background:#E7E7F3;box-shadow:none;color:#9A9CC0}
 
-.panel{background:var(--paper);border-radius:16px;padding:18px;max-width:480px;box-shadow:0 4px 0 var(--line)}
+.baris.total{
+  font:800 20px var(--h);
+  margin-top:5px;
+  padding-top:8px;
+  border-top:2px solid var(--navy);
+}
+
+.bayar{
+  width:100%;
+  margin-top:11px;
+  background:var(--sun);
+  color:var(--navy);
+  font:800 15px var(--h);
+  padding:10px;
+  border-radius:11px;
+  box-shadow:0 3px 0 #D9B52A;
+}
+
+.bayar:hover{background:#FFE06E}
+
+.bayar:disabled{
+  background:#E7E7F3;
+  box-shadow:none;
+  color:#9A9CC0;
+}
+
+.panel{
+  background:var(--paper);
+  border-radius:16px;
+  padding:18px;
+  max-width:480px;
+  box-shadow:0 4px 0 var(--line);
+}
+
 .panel h2{font:800 21px var(--h);margin:0 0 5px}
-label{display:block;font-weight:700;font-size:12px;margin:11px 0 4px}
-.panel input,.panel select,dialog input{width:100%;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;font-size:13px}
-.struk{background:var(--bg);border-radius:12px;padding:12px;margin-bottom:11px}
-.struk .t{font:800 13px var(--h);margin-bottom:5px}
 
-dialog{border:0;border-radius:18px;padding:22px;max-width:360px;width:90%;box-shadow:0 20px 60px #1B1F4B66}
+label{
+  display:block;
+  font-weight:700;
+  font-size:12px;
+  margin:11px 0 4px;
+}
+
+.panel input,.panel select,dialog input{
+  width:100%;
+  border:2px solid var(--line);
+  border-radius:10px;
+  padding:8px 10px;
+  background:#fff;
+  font-size:13px;
+}
+
+.struk{
+  background:var(--bg);
+  border-radius:12px;
+  padding:12px;
+  margin-bottom:11px;
+}
+
+.struk .t{font:800 13px var(--h);margin-bottom:5px}
+.status-batal{display:inline-block;background:#FFE5E5;color:#B42318;border:1px solid #F2B8B5;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:800;margin:7px 0 10px}
+
+
+dialog{
+  border:0;
+  border-radius:18px;
+  padding:22px;
+  max-width:360px;
+  width:90%;
+  box-shadow:0 20px 60px #1B1F4B66;
+}
+
 dialog::backdrop{background:#1B1F4BDD}
-dialog h2{font:800 23px/1.1 var(--h);margin:0 0 5px;letter-spacing:-.7px}
-.centang{width:52px;height:52px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-size:26px;margin-bottom:10px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:9px 16px;border-radius:11px;opacity:0;pointer-events:none;transition:.25s;max-width:90%;z-index:20;font-weight:500;font-size:12px}
-#toast.on{opacity:1;transform:translate(-50%,0)}#toast.err{background:var(--coral)}
+
+dialog h2{
+  font:800 23px/1.1 var(--h);
+  margin:0 0 5px;
+  letter-spacing:-.7px;
+}
+
+.centang{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:var(--mint);
+  display:grid;
+  place-items:center;
+  font-size:26px;
+  margin-bottom:10px;
+}
+
+#toast{
+  position:fixed;
+  left:50%;
+  bottom:20px;
+  transform:translate(-50%,20px);
+  background:var(--navy);
+  color:#fff;
+  padding:9px 16px;
+  border-radius:11px;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+  max-width:90%;
+  z-index:20;
+  font-weight:500;
+  font-size:12px;
+}
+
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.err{background:var(--coral)}
 
 @media(max-width:900px){
-.hero .wrap{grid-template-columns:1fr}.blobs{display:none}.hero{padding-bottom:60px}
-main.wrap{grid-template-columns:1fr}aside{position:static;order:-1}.wrap{padding:0 14px}
+  .hero .wrap{grid-template-columns:1fr}
+  .blobs{display:none}
+  .hero{padding-bottom:60px}
+  main.wrap{grid-template-columns:1fr}
+  aside{position:static;order:-1}
+  .wrap{padding:0 14px}
 }
+
 @media(max-width:600px){
-.logo{font-size:20px}.akun{font-size:11px}.ghost{padding:4px 8px}
-.grid{grid-template-columns:repeat(2,1fr)}.bar{gap:6px}.sep{display:none}
+  .logo{font-size:20px}
+  .akun{font-size:11px}
+  .ghost{padding:4px 8px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .bar{gap:6px}
+  .sep{display:none}
 }
+
+.filter-bar{display:block;padding:9px 10px;gap:0}
+.filter-row{display:flex;align-items:center;gap:7px;min-width:0}
+.filter-row input[type=search]{flex:1 1 150px;min-width:130px}
+.chips{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;min-width:0}
+.filter-row .tab-belanja{margin-left:2px;flex:0 0 auto}
+.nav-row{display:flex;align-items:center;gap:8px;margin-top:7px;padding-top:2px}
+.nav-row .tab{border-radius:8px;padding:6px 9px}
+.btn-hapus,.btn.hapus-produk{width:100%;margin-top:7px;background:#FFEDEB;color:#D93636;border:1px solid #FFD0CC;border-radius:999px;padding:7px 12px;font-weight:700}
+.btn-hapus:hover,.btn.hapus-produk:hover{background:var(--coral);color:#fff}
+@media(max-width:700px){.filter-row{flex-wrap:wrap}.filter-row input[type=search]{flex:1 1 100%}.chips{flex:1;overflow-x:auto;padding-bottom:2px}.chip{white-space:nowrap}.filter-row .tab-belanja{margin-left:auto}}
+
 </style>
 </head>
 
 <body>
 
 <div class="top">
-<div class="wrap">
-<div class="logo"><i>L</i>Loka<span>Mart</span></div>
-<div class="akun" id="akun"></div>
-</div>
+  <div class="wrap">
+    <div class="logo"><i>L</i>Loka<span>Mart</span></div>
+    <div class="akun" id="akun"></div>
+  </div>
 </div>
 
 <section class="hero">
-<div class="wrap">
-<div>
-<h1>Belanja lokal, <em>hemat</em> tiap hari.</h1>
-<p>Makanan, mainan, dan minuman pilihan dengan diskon otomatis di setiap produk.</p>
-<button class="ticket" id="tiket"><b>HEMAT5K</b><span>Potongan Rp5.000<br>klik untuk memakai</span></button>
-</div>
-<div class="blobs" aria-hidden="true">
-<div class="b1">🍱</div><div class="b2">🧸</div><div class="b3">🥤</div><div class="b4">⭐</div>
-</div>
-</div>
+  <div class="wrap">
+    <div>
+      <h1>Belanja lokal, <em>hemat</em> tiap hari.</h1>
+      <p>Makanan, makanan beku, mainan, dan minuman pilihan dengan diskon otomatis di setiap produk.</p>
+      <button class="ticket" id="tiket">
+        <b>HEMAT5K</b>
+        <span>Potongan Rp5.000<br>klik untuk memakai</span>
+      </button>
+    </div>
+
+    <div class="blobs" aria-hidden="true">
+      <div class="b1">🍱</div>
+      <div class="b2">🧸</div>
+      <div class="b3">🥤</div>
+      <div class="b4">⭐</div>
+    </div>
+  </div>
 </section>
 
 <main class="wrap">
 <section>
 
-<div class="bar">
-<input type="search" id="cari" placeholder="Cari produk di LokaMart" aria-label="Cari produk">
-<div id="chips" style="display:flex;gap:5px;flex-wrap:wrap"></div>
-<span class="sep"></span>
-<button class="tab" data-tab="belanja" aria-selected="true">Belanja</button>
-<button class="tab" data-tab="tambah" aria-selected="false">Tambah produk</button>
-<button class="tab" data-tab="riwayat" aria-selected="false">Riwayat</button>
-</div>
+  <div class="bar filter-bar">
+      <div class="filter-row">
+        <input type="search" id="cari" placeholder="Cari produk di LokaMart" aria-label="Cari produk">
+        <div id="chips" class="chips"></div>
+        <button class="tab tab-belanja" data-tab="belanja" aria-selected="true">Belanja</button>
+      </div>
+      <div class="nav-row">
+        <button class="tab" data-tab="tambah" aria-selected="false">Tambah produk</button>
+        <button class="tab" data-tab="riwayat" aria-selected="false">Riwayat</button>
+      </div>
+    </div>
 
-<div id="belanja"><div class="grid" id="produk"></div></div>
+  <div id="belanja">
+    <div class="grid" id="produk"></div>
+  </div>
 
-<div id="tambah" class="panel" hidden>
-<h2>Tambah produk</h2>
+  <div id="tambah" class="panel" hidden>
+    <h2>Tambah produk</h2>
 
-<label for="fKat">Kategori</label>
-<select id="fKat">
-<option value="makanan">Makanan</option>
-<option value="mainan">Mainan</option>
-<option value="minuman">Minuman</option>
-</select>
+    <label for="fKat">Kategori</label>
+    <select id="fKat">
+      <option value="makanan">Makanan</option>
+      <option value="makanan beku">Makanan Beku</option>
+      <option value="mainan">Mainan</option>
+      <option value="minuman">Minuman</option>
+    </select>
 
-<label for="fNama">Nama produk</label>
-<input id="fNama">
+    <label for="fNama">Nama produk</label>
+    <input id="fNama">
 
-<label for="fHarga">Harga (Rp)</label>
-<input id="fHarga" type="number" min="1">
+    <label for="fHarga">Harga (Rp)</label>
+    <input id="fHarga" type="number" min="1">
 
-<label for="fStok">Stok</label>
-<input id="fStok" type="number" min="0">
+    <label for="fStok">Stok</label>
+    <input id="fStok" type="number" min="0">
 
-<label for="fExtra" id="lExtra">Tanggal kadaluarsa</label>
-<input id="fExtra" type="date">
+    <label for="fExtra" id="lExtra">Tanggal kedaluwarsa</label>
+    <input id="fExtra" type="date">
 
-<p><button class="btn bayar" id="simpanProduk">Simpan produk</button></p>
-</div>
+    <p>
+      <button class="btn bayar" id="simpanProduk">Simpan produk</button>
+    </p>
+  </div>
 
-<div id="riwayat" hidden></div>
+  <div id="riwayat" hidden></div>
 </section>
 
 <aside>
-<header><h2>Keranjang</h2><span id="jml">0</span></header>
-<div class="in">
-<div id="keranjang"></div>
+  <header>
+    <h2>Keranjang</h2>
+    <span id="jml">0</span>
+  </header>
 
-<div class="voucher">
-<input id="kodeVoucher" placeholder="Kode voucher" aria-label="Kode voucher">
-<button class="btn" id="pakaiVoucher">Pakai</button>
-</div>
+  <div class="in">
+    <div id="keranjang"></div>
 
-<div class="baris"><span>Subtotal</span><span id="subtotal">Rp0</span></div>
+    <div class="voucher">
+      <input id="kodeVoucher" placeholder="Kode voucher" aria-label="Kode voucher">
+      <button class="btn" id="pakaiVoucher">Pakai</button>
+    </div>
 
-<div class="baris hemat" id="barisPotongan" hidden>
-<span>Voucher <span id="kodeAktif"></span></span>
-<span id="potongan"></span>
-</div>
+    <div class="baris">
+      <span>Subtotal</span>
+      <span id="subtotal">Rp0</span>
+    </div>
 
-<div class="baris total"><span>Total</span><span id="total">Rp0</span></div>
-<button class="btn bayar" id="bayar">Bayar sekarang</button>
-</div>
+    <div class="baris hemat" id="barisPotongan" hidden>
+      <span>Voucher <span id="kodeAktif"></span></span>
+      <span id="potongan"></span>
+    </div>
+
+    <div class="baris total">
+      <span>Total</span>
+      <span id="total">Rp0</span>
+    </div>
+
+    <button class="btn bayar" id="bayar">Bayar sekarang</button>
+  </div>
 </aside>
 </main>
 
 <dialog id="login">
-<h2>Selamat datang di LokaMart</h2>
-<p style="margin-top:0;color:var(--muted)">Isi data pembeli untuk mulai belanja.</p>
+  <h2>Selamat datang di LokaMart</h2>
+  <p style="margin-top:0;color:var(--muted)">Isi data pembeli untuk mulai belanja.</p>
 
-<label for="lNama">Nama pembeli</label>
-<input id="lNama" autocomplete="off">
+  <label for="lNama">Nama pembeli</label>
+  <input id="lNama" autocomplete="off">
 
-<label for="lSaldo">Saldo awal (Rp)</label>
-<input id="lSaldo" type="text" inputmode="numeric" autocomplete="off">
+  <label for="lSaldo">Saldo awal (Rp)</label>
+  <input id="lSaldo" type="text" inputmode="numeric" autocomplete="off">
 
-<p><button class="btn bayar" id="mulai">Mulai belanja</button></p>
+  <p>
+    <button class="btn bayar" id="mulai">Mulai belanja</button>
+  </p>
 </dialog>
 
 <dialog id="dStruk">
-<div class="centang">✓</div>
-<h2>Pembayaran berhasil</h2>
-<div id="isiStruk" style="margin-top:12px"></div>
-<button class="btn bayar" id="tutupStruk">Lanjut belanja</button>
+  <div class="centang">✓</div>
+  <h2>Pembayaran berhasil</h2>
+  <div id="isiStruk" style="margin-top:12px"></div>
+  <button class="btn bayar" id="tutupStruk">Lanjut belanja</button>
+  <button class="btn" id="batalkanTransaksiStruk" style="width:100%;margin-top:8px;background:#fff0f0;color:#b42318;border:1px solid #f2b8b5">Batalkan Transaksi</button>
 </dialog>
 
 <div id="toast" role="status"></div>
@@ -228,6 +785,7 @@ let produk = [];
 let keranjang = [];
 let riwayat = [];
 let pembeli = null;
+let strukAktif = null;
 let voucherAktif = false;
 let filter = "Semua";
 let timer;
@@ -235,14 +793,33 @@ let timer;
 const $ = s => document.querySelector(s);
 const rupiah = angka => "Rp" + Number(angka).toLocaleString("id-ID");
 
-// 1. Ambil data produk dari Backend Flask JSON
+// Menyamakan kategori yang diterima dari backend
+function kategoriProduk(kategori) {
+  if (kategori === "MakananBeku" || kategori === "Makanan Beku") {
+    return "Makanan Beku";
+  }
+  return kategori;
+}
+
+// Mengambil data produk dari backend Flask
 async function muatProduk() {
   try {
     const res = await fetch('/api/produk');
-    produk = await res.json();
+
+    if (!res.ok) {
+      throw new Error("Gagal mengambil produk");
+    }
+
+    const data = await res.json();
+
+    produk = data.map(p => ({
+      ...p,
+      kategori: kategoriProduk(p.kategori)
+    }));
+
     render();
   } catch (err) {
-    toast("Gagal memuat data produk dari server", true);
+    toast("Gagal memuat data produk dari server.", true);
   }
 }
 
@@ -251,11 +828,40 @@ function simpanDataLocal() {
   localStorage.setItem("lokamart_riwayat", JSON.stringify(riwayat));
 }
 
+// Memuat data dengan satu key utama dan migrasi dari key lama "riwayat".
 function muatDataLocal() {
-  const p = localStorage.getItem("lokamart_pembeli");
-  const r = localStorage.getItem("lokamart_riwayat");
-  if (p) pembeli = JSON.parse(p);
-  if (r) riwayat = JSON.parse(r);
+  try {
+    const p = localStorage.getItem("lokamart_pembeli");
+    let r = localStorage.getItem("lokamart_riwayat");
+
+    // Jika key utama belum ada, ambil riwayat dari key lama satu kali.
+    if (r === null) {
+      const riwayatLama = localStorage.getItem("riwayat");
+      if (riwayatLama !== null) {
+        r = riwayatLama;
+      }
+    }
+
+    if (p) pembeli = JSON.parse(p);
+    if (r) {
+      const dataRiwayat = JSON.parse(r);
+      riwayat = Array.isArray(dataRiwayat) ? dataRiwayat : [];
+
+      // Normalisasi status; transaksi lama tanpa ID tetap tidak bisa dibatalkan.
+      riwayat.forEach(transaksi => {
+        if (transaksi && transaksi.id_transaksi && !transaksi.status) {
+          transaksi.status = "aktif";
+        }
+      });
+
+      // Simpan hasil migrasi ke key utama agar selanjutnya konsisten.
+      localStorage.setItem("lokamart_riwayat", JSON.stringify(riwayat));
+    }
+  } catch (err) {
+    console.error("Gagal memuat data Local Storage:", err);
+    pembeli = null;
+    riwayat = [];
+  }
 }
 
 function toast(pesan, error = false) {
@@ -266,85 +872,201 @@ function toast(pesan, error = false) {
   timer = setTimeout(() => t.className = "", 3000);
 }
 
+// Menghitung harga setelah diskon
 function hargaAkhir(p) {
-  if (p.kategori === "Makanan" || p.kategori === "Mainan") return Math.round(p.harga * 0.9);
-  if (p.kategori === "Minuman") return Math.round(p.harga * 0.95);
+  const kategori = kategoriProduk(p.kategori);
+
+  if (kategori === "Makanan" || kategori === "Mainan") {
+    return Math.round(p.harga * 0.9);
+  }
+
+  if (kategori === "Minuman") {
+    return Math.round(p.harga * 0.95);
+  }
+
+  if (kategori === "Makanan Beku") {
+    return Math.round(p.harga * 0.85);
+  }
+
   return p.harga;
 }
 
+// Informasi warna dan ikon kategori
 const KAT = {
   Makanan: { c: "#FF9F43", e: "🍱" },
   Mainan: { c: "#8E6CF0", e: "🧸" },
-  Minuman: { c: "#2FB8F0", e: "🥤" }
+  Minuman: { c: "#2FB8F0", e: "🥤" },
+  "Makanan Beku": { c: "#43BFC1", e: "❄️" }
 };
 
+// Informasi tambahan produk
 function detail(p) {
-  if (p.kategori === "Makanan") return "Kadaluarsa " + (p.kadaluarsa || "-");
-  if (p.kategori === "Mainan") return "Untuk umur " + (p.rekomendasi_umur || 0) + "+";
+  const kategori = kategoriProduk(p.kategori);
+
+  if (kategori === "Makanan" || kategori === "Makanan Beku") {
+    return "Kedaluwarsa " + (p.kadaluarsa || "-");
+  }
+
+  if (kategori === "Mainan") {
+    return "Untuk umur " + (p.rekomendasi_umur || 0) + "+";
+  }
+
   return (p.ukuran_ml || 0) + " ml";
 }
 
 function renderAkun() {
-  if (!pembeli) { $("#akun").innerHTML = ""; return; }
-  $("#akun").innerHTML = `<span>${pembeli.nama}</span><span class="saldo">${rupiah(pembeli.saldo)}</span><button class="ghost" id="keluar">Ganti pembeli</button>`;
+  if (!pembeli) {
+    $("#akun").innerHTML = "";
+    return;
+  }
+
+  $("#akun").innerHTML = `
+    <span>${pembeli.nama}</span>
+    <span class="saldo">${rupiah(pembeli.saldo)}</span>
+    <button class="ghost" id="keluar">Ganti pembeli</button>
+  `;
+
   $("#keluar").onclick = () => {
-    pembeli = null; keranjang = []; voucherAktif = false;
-    simpanDataLocal(); bukaLogin(); render();
+    pembeli = null;
+    keranjang = [];
+    voucherAktif = false;
+    simpanDataLocal();
+    bukaLogin();
+    render();
   };
 }
 
+// Menampilkan filter kategori
 function renderChips() {
-  const kategori = ["Semua", "Makanan", "Mainan", "Minuman"];
+  const kategori = [
+    "Semua",
+    "Makanan",
+    "Makanan Beku",
+    "Mainan",
+    "Minuman"
+  ];
+
   $("#chips").innerHTML = kategori.map(k => {
-    const jumlah = k === "Semua" ? produk.length : produk.filter(p => p.kategori === k).length;
-    return `<button class="chip" data-filter="${k}" aria-pressed="${k === filter}">${k} ${jumlah}</button>`;
+    const jumlah = k === "Semua"
+      ? produk.length
+      : produk.filter(p => kategoriProduk(p.kategori) === k).length;
+
+    return `
+      <button class="chip"
+        data-filter="${k}"
+        aria-pressed="${k === filter}">
+        ${k} ${jumlah}
+      </button>
+    `;
   }).join("");
 }
 
+// Menampilkan produk
 function renderProduk() {
   const pencarian = $("#cari").value.trim().toLowerCase();
-  const daftar = produk.filter(p => (filter === "Semua" || p.kategori === filter) && p.nama.toLowerCase().includes(pencarian));
+
+  const daftar = produk.filter(p =>
+    (filter === "Semua" || kategoriProduk(p.kategori) === filter) &&
+    p.nama.toLowerCase().includes(pencarian)
+  );
 
   if (!daftar.length) {
-    $("#produk").innerHTML = `<p class="kosong">Tidak ada produk yang cocok.</p>`;
+    $("#produk").innerHTML =
+      `<p class="kosong">Tidak ada produk yang cocok.</p>`;
     return;
   }
 
   $("#produk").innerHTML = daftar.map(p => {
-    const katInfo = KAT[p.kategori] || { c: "#1B1F4B", e: "📦" };
+    const kategori = kategoriProduk(p.kategori);
+    const katInfo = KAT[kategori] || {
+      c: "#1B1F4B",
+      e: "📦"
+    };
+
     const harga = hargaAkhir(p);
-    const diskon = Math.round((p.harga - harga) / p.harga * 100);
+    const diskon = p.harga > 0
+      ? Math.round((p.harga - harga) / p.harga * 100)
+      : 0;
+
     return `
       <article class="card" style="--c:${katInfo.c}">
-        <div class="tile">${katInfo.e}<span class="diskon">-${diskon}%</span><span class="kat">${p.kategori}</span></div>
+        <div class="tile">
+          ${katInfo.e}
+          <span class="diskon">-${diskon}%</span>
+          <span class="kat">${kategori}</span>
+        </div>
+
         <div class="body">
           <h3>${p.nama}</h3>
           <span class="detail">${detail(p)}</span>
-          <div class="harga"><strong>${rupiah(harga)}</strong><s>${rupiah(p.harga)}</s></div>
-          <span class="stok ${p.stok <= 5 ? "sedikit" : ""}">${p.stok === 0 ? "Stok habis" : p.stok <= 5 ? "Tinggal " + p.stok : "Stok " + p.stok}</span>
-          <div class="beli">
-            <div class="step"><button data-minus="${p.nama}">−</button><output>1</output><button data-plus="${p.nama}">+</button></div>
-            <button class="btn add" data-add="${p.nama}" ${p.stok === 0 ? "disabled" : ""}>Tambah</button>
+
+          <div class="harga">
+            <strong>${rupiah(harga)}</strong>
+            <s>${rupiah(p.harga)}</s>
           </div>
+
+          <span class="stok ${p.stok <= 5 ? "sedikit" : ""}">
+            ${p.stok === 0
+              ? "Stok habis"
+              : p.stok <= 5
+                ? "Tinggal " + p.stok
+                : "Stok " + p.stok}
+          </span>
+
+          <div class="beli">
+            <div class="step">
+              <button data-minus="${p.nama}">−</button>
+              <output>1</output>
+              <button data-plus="${p.nama}">+</button>
+            </div>
+
+            <button class="btn add"
+              data-add="${p.nama}"
+              ${p.stok === 0 ? "disabled" : ""}>
+              Tambah
+            </button>
+          </div>
+
+          <button type="button" class="btn edit-produk" data-edit-produk="${p.nama}">Edit Produk</button>
+          <button class="btn btn-hapus"
+            data-hapus-produk="${p.nama}">
+            Hapus Produk
+          </button>
         </div>
-      </article>`;
+      </article>
+    `;
   }).join("");
 }
 
+// Menampilkan keranjang
 function renderKeranjang() {
   if (!keranjang.length) {
-    $("#keranjang").innerHTML = `<p class="kosong">Keranjang masih kosong.<br>Pilih produk di sebelah kiri.</p>`;
+    $("#keranjang").innerHTML = `
+      <p class="kosong">
+        Keranjang masih kosong.<br>
+        Pilih produk di sebelah kiri.
+      </p>
+    `;
   } else {
     $("#keranjang").innerHTML = keranjang.map(item => {
       const p = produk.find(x => x.nama === item.nama);
-      const katInfo = p ? KAT[p.kategori] : { c: "#eee", e: "🛒" };
+      const kategori = p ? kategoriProduk(p.kategori) : "";
+      const katInfo = KAT[kategori] || {
+        c: "#eee",
+        e: "🛒"
+      };
+
       return `
         <div class="item" style="--c:${katInfo.c}">
           <span class="em">${katInfo.e}</span>
           <b>${item.nama}</b>
           <button class="x" data-hapus="${item.nama}">Hapus</button>
-          <small>${item.jumlah} x ${rupiah(item.harga)} = ${rupiah(item.jumlah * item.harga)}</small>
-        </div>`;
+          <small>
+            ${item.jumlah} x ${rupiah(item.harga)}
+            = ${rupiah(item.jumlah * item.harga)}
+          </small>
+        </div>
+      `;
     }).join("");
   }
 
@@ -363,102 +1085,360 @@ function renderKeranjang() {
 }
 
 function render() {
-  renderAkun(); renderChips(); renderProduk(); renderKeranjang();
+  renderAkun();
+  renderChips();
+  renderProduk();
+  renderKeranjang();
 }
 
 function bukaLogin() {
-  if (!$("#login").open) $("#login").showModal();
+  if (!$("#login").open) {
+    $("#login").showModal();
+  }
 }
 
+// Memulai sesi pembeli
 $("#mulai").onclick = () => {
   const nama = $("#lNama").value.trim();
   const saldoText = $("#lSaldo").value.replace(/\./g, "");
   const saldo = Number(saldoText);
 
-  if (!nama) return toast("Nama pembeli harus diisi.", true);
-  if (!saldoText || isNaN(saldo)) return toast("Saldo harus diisi.", true);
-
-  pembeli = { nama, saldo }; keranjang = []; voucherAktif = false;
-  simpanDataLocal(); $("#login").close(); render(); toast("Selamat datang, " + nama);
-};
-
-$("#lSaldo").addEventListener("input", e => {
-  const angka = e.target.value.replace(/\D/g, "");
-  e.target.value = angka ? Number(angka).toLocaleString("id-ID") : "";
-});
-
-function tambahKeranjang(nama, jumlah) {
-  if (!pembeli) { bukaLogin(); return; }
-  const p = produk.find(x => x.nama === nama);
-  if (!p) return toast("Produk tidak ditemukan.", true);
-  if (jumlah > p.stok) return toast("Jumlah melebihi stok.", true);
-
-  const sudahAda = keranjang.find(x => x.nama === nama);
-  if (sudahAda) {
-    if (sudahAda.jumlah + jumlah > p.stok) return toast("Jumlah melebihi stok maksimum.", true);
-    sudahAda.jumlah += jumlah;
-  } else {
-    keranjang.push({ id_produk: p.id_produk || p.nama, nama: p.nama, jumlah, harga: hargaAkhir(p) });
+  if (!nama) {
+    return toast("Nama pembeli harus diisi.", true);
   }
 
-  renderKeranjang(); toast(nama + " berhasil masuk ke keranjang.");
+  if (!saldoText || !Number.isFinite(saldo) || saldo < 0) {
+    return toast("Saldo harus diisi dengan angka yang benar.", true);
+  }
+
+  pembeli = { nama, saldo };
+  keranjang = [];
+  voucherAktif = false;
+
+  simpanDataLocal();
+  $("#login").close();
+  render();
+  toast("Selamat datang, " + nama);
+};
+
+// Format saldo
+$("#lSaldo").addEventListener("input", e => {
+  const angka = e.target.value.replace(/\D/g, "");
+  e.target.value = angka
+    ? Number(angka).toLocaleString("id-ID")
+    : "";
+});
+
+// Menambahkan produk ke keranjang
+function tambahKeranjang(nama, jumlah) {
+  if (!pembeli) {
+    bukaLogin();
+    return;
+  }
+
+  const p = produk.find(x => x.nama === nama);
+
+  if (!p) {
+    return toast("Produk tidak ditemukan.", true);
+  }
+
+  if (jumlah < 1 || jumlah > p.stok) {
+    return toast("Jumlah melebihi stok.", true);
+  }
+
+  const sudahAda = keranjang.find(x => x.nama === nama);
+
+  if (sudahAda) {
+    if (sudahAda.jumlah + jumlah > p.stok) {
+      return toast("Jumlah melebihi stok maksimum.", true);
+    }
+
+    sudahAda.jumlah += jumlah;
+  } else {
+    keranjang.push({
+      id_produk: p.id_produk || p.nama,
+      nama: p.nama,
+      jumlah,
+      harga: hargaAkhir(p)
+    });
+  }
+
+  renderKeranjang();
+  toast(nama + " berhasil masuk ke keranjang.");
 }
 
+// Menghapus produk dari keranjang
 function hapusKeranjang(nama) {
   keranjang = keranjang.filter(x => x.nama !== nama);
-  renderKeranjang(); toast(nama + " dihapus dari keranjang.");
+  renderKeranjang();
+  toast(nama + " dihapus dari keranjang.");
 }
 
-// 2. Event Listener Global
+// Menghapus produk dari database melalui Flask
+async function editProduk(namaLama) {
+  const p = produk.find(item => item.nama === namaLama);
+  if (!p) return toast("Produk tidak ditemukan.", true);
+
+  const normalisasiKategori = nilai => String(nilai || "")
+    .trim().toLowerCase().replace(/\s+/g, " ")
+    .replace("makananbeku", "makanan beku");
+
+  const kategoriAwal = normalisasiKategori(p.kategori || "makanan");
+  const kategoriInput = prompt(
+    "Kategori (makanan / makanan beku / mainan / minuman):",
+    kategoriAwal
+  );
+  if (kategoriInput === null) return;
+
+  const kategori = normalisasiKategori(kategoriInput);
+  const kategoriValid = ["makanan", "makanan beku", "mainan", "minuman"];
+  if (!kategoriValid.includes(kategori)) {
+    return toast("Kategori harus makanan, makanan beku, mainan, atau minuman.", true);
+  }
+
+  const nama = prompt("Nama produk:", p.nama);
+  if (nama === null) return;
+  const namaBersih = nama.trim();
+  if (!namaBersih) return toast("Nama produk tidak boleh kosong.", true);
+
+  const harga = prompt("Harga (Rp):", p.harga);
+  if (harga === null) return;
+  const stok = prompt("Stok:", p.stok);
+  if (stok === null) return;
+
+  let extraAwal = "";
+  let extraLabel = "";
+  switch (kategori) {
+    case "minuman":
+      extraAwal = p.ukuran_ml ?? "";
+      extraLabel = "Ukuran minuman (ml)";
+      break;
+    case "mainan":
+      extraAwal = p.rekomendasi_umur ?? "";
+      extraLabel = "Rekomendasi umur";
+      break;
+    case "makanan":
+    case "makanan beku":
+      extraAwal = p.kadaluarsa ?? "";
+      extraLabel = "Tanggal kedaluwarsa (YYYY-MM-DD)";
+      break;
+  }
+
+  const extra = prompt(extraLabel + ":", extraAwal);
+  if (extra === null) return;
+
+  const hargaAngka = Number(harga);
+  const stokAngka = Number(stok);
+  if (!Number.isInteger(hargaAngka) || hargaAngka <= 0) {
+    return toast("Harga harus berupa bilangan bulat lebih dari 0.", true);
+  }
+  if (!Number.isInteger(stokAngka) || stokAngka < 0) {
+    return toast("Stok harus berupa bilangan bulat minimal 0.", true);
+  }
+  if (kategori === "minuman" &&
+      (!Number.isInteger(Number(extra)) || Number(extra) <= 0)) {
+    return toast("Ukuran minuman harus berupa angka lebih dari 0 ml.", true);
+  }
+  if (kategori === "mainan" &&
+      (!Number.isInteger(Number(extra)) || Number(extra) < 0)) {
+    return toast("Rekomendasi umur harus berupa angka minimal 0.", true);
+  }
+  if ((kategori === "makanan" || kategori === "makanan beku") &&
+      !String(extra).trim()) {
+    return toast("Tanggal kedaluwarsa tidak boleh kosong.", true);
+  }
+
+  try {
+    const response = await fetch("/api/edit_produk", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        nama_lama: namaLama,
+        kategori,
+        nama: namaBersih,
+        harga: hargaAngka,
+        stok: stokAngka,
+        extra: String(extra).trim()
+      })
+    });
+    const hasil = await response.json();
+    if (!response.ok || hasil.status !== "sukses") {
+      return toast(hasil.pesan || "Produk gagal diedit.", true);
+    }
+
+    keranjang.forEach(item => {
+      if (item.nama === namaLama || item.id_produk === namaLama) {
+        item.nama = namaBersih;
+        item.id_produk = namaBersih;
+      }
+    });
+    await muatProduk();
+    if (typeof renderKeranjang === "function") renderKeranjang();
+    toast(hasil.pesan || "Produk berhasil diperbarui.");
+  } catch (error) {
+    console.error("Gagal mengedit produk:", error);
+    toast("Terjadi kesalahan saat mengedit produk.", true);
+  }
+}
+
+async function hapusProduk(nama) {
+  const yakin = confirm(
+    `Apakah kamu yakin ingin menghapus produk "${nama}"?`
+  );
+
+  if (!yakin) {
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/hapus_produk", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        id_produk: nama
+      })
+    });
+
+    const res = await response.json();
+
+    if (!response.ok || res.status !== "sukses") {
+      return toast(res.pesan || "Gagal menghapus produk.", true);
+    }
+
+    // Mengeluarkan produk yang dihapus dari keranjang
+    keranjang = keranjang.filter(item => item.nama !== nama);
+
+    // Memperbarui data produk dari server
+    await muatProduk();
+
+    toast(res.pesan);
+
+  } catch (err) {
+    toast("Terjadi kesalahan saat menghapus produk.", true);
+  }
+}
+
+// Event tombol halaman
 document.addEventListener("click", e => {
   const filterButton = e.target.closest("[data-filter]");
-  if (filterButton) { filter = filterButton.dataset.filter; renderChips(); renderProduk(); return; }
+
+  if (filterButton) {
+    filter = filterButton.dataset.filter;
+    renderChips();
+    renderProduk();
+    return;
+  }
+
+  // Tombol hapus produk dari daftar produk
+  const tombolEditProduk = e.target.closest("[data-edit-produk]");
+  if (tombolEditProduk) { editProduk(tombolEditProduk.dataset.editProduk); return; }
+
+  const tombolHapusProduk = e.target.closest("[data-hapus-produk]");
+
+  if (tombolHapusProduk) {
+    hapusProduk(tombolHapusProduk.dataset.hapusProduk);
+    return;
+  }
 
   const tombolTambah = e.target.closest("[data-add]");
+
   if (tombolTambah) {
     const card = tombolTambah.closest(".card");
     const jumlah = Number(card.querySelector("output").textContent);
-    tambahKeranjang(tombolTambah.dataset.add, jumlah); return;
+    tambahKeranjang(tombolTambah.dataset.add, jumlah);
+    return;
   }
 
   const tombolHapus = e.target.closest("[data-hapus]");
-  if (tombolHapus) { hapusKeranjang(tombolHapus.dataset.hapus); return; }
+
+  if (tombolHapus) {
+    hapusKeranjang(tombolHapus.dataset.hapus);
+    return;
+  }
 
   const minus = e.target.closest("[data-minus]");
+
   if (minus) {
     const output = minus.closest(".card").querySelector("output");
-    output.textContent = Math.max(1, Number(output.textContent) - 1); return;
+    output.textContent = Math.max(1, Number(output.textContent) - 1);
+    return;
   }
+
   const plus = e.target.closest("[data-plus]");
+
   if (plus) {
-    const card = plus.closest(".card"), output = card.querySelector("output");
+    const card = plus.closest(".card");
+    const output = card.querySelector("output");
     let jumlah = Number(output.textContent);
+
     const p = produk.find(x => x.nama === plus.dataset.plus);
-    if (p) jumlah = Math.min(p.stok, jumlah + 1);
-    output.textContent = jumlah; return;
+
+    if (p) {
+      jumlah = Math.min(p.stok, jumlah + 1);
+    }
+
+    output.textContent = jumlah;
+    return;
   }
 
   const tabBtn = e.target.closest(".tab");
+
   if (tabBtn) {
-    document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", "false"));
+    document.querySelectorAll(".tab").forEach(b => {
+      b.setAttribute("aria-selected", "false");
+    });
+
     tabBtn.setAttribute("aria-selected", "true");
 
     const target = tabBtn.dataset.tab;
+
     $("#belanja").hidden = target !== "belanja";
     $("#tambah").hidden = target !== "tambah";
     $("#riwayat").hidden = target !== "riwayat";
 
     if (target === "riwayat") {
       if (!riwayat.length) {
-        $("#riwayat").innerHTML = '<p class="kosong" style="margin-top:20px">Belum ada riwayat transaksi.</p>';
+        $("#riwayat").innerHTML = `
+          <p class="kosong" style="margin-top:20px">
+            Belum ada riwayat transaksi.
+          </p>
+        `;
       } else {
         $("#riwayat").innerHTML = riwayat.map(r => `
-          <div class="struk" style="max-width:500px; margin-bottom:15px; box-shadow:0 3px 0 var(--line);">
+          <div class="struk" style="max-width:500px;margin-bottom:15px;box-shadow:0 3px 0 var(--line);">
             <div class="t">${r.pembeli} · ${r.waktu}</div>
-            ${r.items.map(i => `<div class="baris"><span>${i.nama} x${i.qty}</span><span>${rupiah(i.subtotal)}</span></div>`).join("")}
-            <div class="baris" style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--line);"><span>Subtotal</span><span>${rupiah(r.subtotal)}</span></div>
-            ${r.potongan > 0 ? `<div class="baris hemat"><span>Potongan</span><span>-${rupiah(r.potongan)}</span></div>` : ""}
-            <div class="baris total"><span>Total bayar</span><span>${rupiah(r.total_bayar)}</span></div>
+
+            ${r.items.map(i => `
+              <div class="baris">
+                <span>${i.nama} x${i.qty}</span>
+                <span>${rupiah(i.subtotal)}</span>
+              </div>
+            `).join("")}
+
+            <div class="baris" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);">
+              <span>Subtotal</span>
+              <span>${rupiah(r.subtotal)}</span>
+            </div>
+
+            ${r.potongan > 0 ? `
+              <div class="baris hemat">
+                <span>Potongan</span>
+                <span>-${rupiah(r.potongan)}</span>
+              </div>
+            ` : ""}
+
+            <div class="baris total">
+              <span>Total bayar</span>
+              <span>${rupiah(r.total_bayar)}</span>
+            </div>
+
+            ${String(r.status || "").toLowerCase() === "dibatalkan"
+              ? '<div class="status-batal">TRANSAKSI DIBATALKAN</div>'
+              : r.id_transaksi
+                ? `<button class="btn" data-batalkan="${r.id_transaksi}" style="margin-top:10px">Batalkan Transaksi</button>`
+                : '<div class="status-batal" style="background:#fff7e6;color:#8a5a00;border-color:#f3d08a">TRANSAKSI LAMA — ID TIDAK TERSEDIA</div>'}
           </div>
         `).reverse().join("");
       }
@@ -468,9 +1448,10 @@ document.addEventListener("click", e => {
 
 $("#cari").addEventListener("input", renderProduk);
 
-// 3. FUNGSI VOUCHER
+// Menggunakan voucher
 $("#pakaiVoucher").onclick = () => {
   const kode = $("#kodeVoucher").value.trim().toUpperCase();
+
   if (kode === "HEMAT5K") {
     voucherAktif = true;
     renderKeranjang();
@@ -487,30 +1468,34 @@ $("#tiket").onclick = () => {
   toast("Voucher HEMAT5K berhasil diterapkan!");
 };
 
-// 4. FUNGSI TAMBAH PRODUK (Sudah Terhubung ke Backend)
+// Mengubah kolom tambahan berdasarkan kategori
 const fKat = $("#fKat");
-if (fKat) {
-  fKat.addEventListener("change", (e) => {
-    const val = e.target.value.toLowerCase();
-    const label = $("#lExtra");
-    const input = $("#fExtra");
-    
-    if (val === "makanan" || val === "Makanan") {
-      label.textContent = "Tanggal kadaluarsa";
-      input.type = "date";
-      input.placeholder = "";
-    } else if (val === "mainan" || val === "Mainan") {
-      label.textContent = "Rekomendasi umur (+)";
-      input.type = "number";
-      input.placeholder = "Contoh: 7";
-    } else if (val === "minuman" || val === "Minuman") {
-      label.textContent = "Ukuran (ml)";
-      input.type = "number";
-      input.placeholder = "Contoh: 500";
-    }
-  });
+
+function aturKolomTambahan() {
+  const val = fKat.value.toLowerCase();
+  const label = $("#lExtra");
+  const input = $("#fExtra");
+
+  if (val === "makanan" || val === "makanan beku") {
+    label.textContent = "Tanggal kedaluwarsa";
+    input.type = "date";
+    input.placeholder = "";
+  } else if (val === "mainan") {
+    label.textContent = "Rekomendasi umur (+)";
+    input.type = "number";
+    input.placeholder = "Contoh: 7";
+  } else if (val === "minuman") {
+    label.textContent = "Ukuran (ml)";
+    input.type = "number";
+    input.placeholder = "Contoh: 500";
+  }
+
+  input.value = "";
 }
 
+fKat.addEventListener("change", aturKolomTambahan);
+
+// Menyimpan produk baru ke backend Flask
 $("#simpanProduk").onclick = async () => {
   const kategori = $("#fKat").value.toLowerCase();
   const nama = $("#fNama").value.trim();
@@ -518,50 +1503,72 @@ $("#simpanProduk").onclick = async () => {
   const stok = $("#fStok").value;
   const extra = $("#fExtra").value;
 
-  if (!nama || !harga || !stok || !extra) {
+  if (!nama || !harga || stok === "" || !extra) {
     return toast("Mohon isi semua form produk.", true);
+  }
+
+  if (Number(harga) <= 0 || Number(stok) < 0) {
+    return toast("Harga atau stok tidak valid.", true);
   }
 
   try {
     const response = await fetch('/api/tambah_produk', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ kategori, nama, harga, stok, extra })
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        kategori,
+        nama,
+        harga,
+        stok,
+        extra
+      })
     });
-    
+
     const res = await response.json();
-    
-    if (res.status === 'sukses') {
-      toast(res.pesan);
-      
-      // Kosongkan form input setelah sukses
-      $("#fNama").value = "";
-      $("#fHarga").value = "";
-      $("#fStok").value = "";
-      $("#fExtra").value = "";
-      
-      // Update produk dan kembali ke halaman belanja
-      await muatProduk();
-      const tabBelanja = document.querySelector('.tab[data-tab="belanja"]');
-      if (tabBelanja) tabBelanja.click();
-    } else {
-      toast(res.pesan, true);
+
+    if (!response.ok || res.status !== "sukses") {
+      return toast(res.pesan || "Gagal menambahkan produk.", true);
+    }
+
+    toast(res.pesan);
+
+    $("#fNama").value = "";
+    $("#fHarga").value = "";
+    $("#fStok").value = "";
+    $("#fExtra").value = "";
+
+    await muatProduk();
+
+    const tabBelanja = document.querySelector('.tab[data-tab="belanja"]');
+
+    if (tabBelanja) {
+      tabBelanja.click();
     }
   } catch (err) {
     toast("Terjadi kesalahan jaringan saat menyimpan produk.", true);
   }
 };
 
-// 5. Eksekusi Checkout ke Backend Flask API
+// Checkout ke backend Flask
 $("#bayar").onclick = async () => {
-  if (!pembeli) { bukaLogin(); return; }
-  if (!keranjang.length) return toast("Keranjang masih kosong.", true);
+  if (!pembeli) {
+    bukaLogin();
+    return;
+  }
+
+  if (!keranjang.length) {
+    return toast("Keranjang masih kosong.", true);
+  }
 
   const subtotal = keranjang.reduce((t, i) => t + i.jumlah * i.harga, 0);
   const potongan = voucherAktif ? Math.min(5000, subtotal) : 0;
   const total = subtotal - potongan;
 
-  if (pembeli.saldo < total) return toast("Saldo tidak cukup untuk pembayaran.", true);
+  if (pembeli.saldo < total) {
+    return toast("Saldo tidak cukup untuk pembayaran.", true);
+  }
 
   const payload = {
     nama_pembeli: pembeli.nama,
@@ -574,52 +1581,188 @@ $("#bayar").onclick = async () => {
   try {
     const response = await fetch('/api/checkout', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json'
+      },
       body: JSON.stringify(payload)
     });
 
     const res = await response.json();
-    if (res.status === 'sukses') {
-      pembeli.saldo -= total;
 
-      const struk = {
-        waktu: new Date().toLocaleString("id-ID"),
-        pembeli: pembeli.nama,
-        items: keranjang.map(i => ({ nama: i.nama, qty: i.jumlah, subtotal: i.jumlah * i.harga })),
-        subtotal, potongan, total_bayar: total
-      };
-
-      riwayat.push(struk);
-      keranjang = [];
-      voucherAktif = false;
-      $("#kodeVoucher").value = ""; 
-
-      simpanDataLocal();
-      $("#isiStruk").innerHTML = `
-        <div class="struk">
-          <div class="t">${struk.pembeli} · ${struk.waktu}</div>
-          ${struk.items.map(i => `<div class="baris"><span>${i.nama} x${i.qty}</span><span>${rupiah(i.subtotal)}</span></div>`).join("")}
-          <div class="baris" style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--line);"><span>Subtotal</span><span>${rupiah(struk.subtotal)}</span></div>
-          ${struk.potongan > 0 ? `<div class="baris hemat"><span>Potongan</span><span>-${rupiah(struk.potongan)}</span></div>` : ""}
-          <div class="baris total"><span>Total bayar</span><span>${rupiah(struk.total_bayar)}</span></div>
-        </div>`;
-
-      $("#dStruk").showModal();
-      await muatProduk(); 
-    } else {
-      toast("Gagal memproses transaksi di server.", true);
+    if (!response.ok || res.status !== "sukses") {
+      return toast(res.pesan || "Gagal memproses transaksi.", true);
     }
+
+    // Jangan simpan checkout yang tidak memiliki ID dari server.
+    if (!res.id_transaksi) {
+      return toast("Checkout gagal: server tidak mengirim ID transaksi.", true);
+    }
+
+    pembeli.saldo -= total;
+
+    const struk = {
+      id_transaksi: res.id_transaksi,
+      status: "aktif",
+      waktu: new Date().toLocaleString("id-ID"),
+      pembeli: pembeli.nama,
+      items: keranjang.map(i => ({
+        nama: i.nama,
+        qty: i.jumlah,
+        subtotal: i.jumlah * i.harga
+      })),
+      subtotal,
+      potongan,
+      total_bayar: total
+    };
+
+    strukAktif = struk;
+    riwayat.push(struk);
+    keranjang = [];
+    voucherAktif = false;
+    $("#kodeVoucher").value = "";
+
+    simpanDataLocal();
+
+    $("#isiStruk").innerHTML = `
+      <div class="struk">
+        <div class="t">${struk.pembeli} · ${struk.waktu}</div>
+
+        ${struk.items.map(i => `
+          <div class="baris">
+            <span>${i.nama} x${i.qty}</span>
+            <span>${rupiah(i.subtotal)}</span>
+          </div>
+        `).join("")}
+
+        <div class="baris" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);">
+          <span>Subtotal</span>
+          <span>${rupiah(struk.subtotal)}</span>
+        </div>
+
+        ${struk.potongan > 0 ? `
+          <div class="baris hemat">
+            <span>Potongan</span>
+            <span>-${rupiah(struk.potongan)}</span>
+          </div>
+        ` : ""}
+
+        <div class="baris total">
+          <span>Total bayar</span>
+          <span>${rupiah(struk.total_bayar)}</span>
+        </div>
+      </div>
+    `;
+
+    $("#dStruk").showModal();
+    await muatProduk();
+
   } catch (err) {
     toast("Terjadi kesalahan koneksi ke server.", true);
   }
 };
 
-$("#tutupStruk").onclick = () => $("#dStruk").close();
+// Membatalkan transaksi dari tab Riwayat.
+$("#riwayat").addEventListener("click", async (event) => {
+  const tombol = event.target.closest("[data-batalkan]");
+  if (!tombol) return;
 
+  const idTransaksi = tombol.dataset.batalkan;
+  const struk = riwayat.find(r => String(r.id_transaksi || "") === String(idTransaksi));
+  if (!struk) {
+    return toast("Data transaksi tidak ditemukan di riwayat browser.", true);
+  }
+  if (String(struk.status || "").toLowerCase() === "dibatalkan") {
+    return toast("Transaksi ini memang sudah dibatalkan.", true);
+  }
+  if (!struk.id_transaksi) {
+    return toast("Transaksi lama tidak memiliki ID, sehingga tidak dapat dibatalkan.", true);
+  }
+
+  if (!confirm("Yakin ingin membatalkan transaksi ini?")) return;
+
+  tombol.disabled = true;
+  try {
+    const response = await fetch("/api/batalkan_transaksi", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id_transaksi: idTransaksi })
+    });
+    const hasil = await response.json();
+
+    if (!response.ok || hasil.status !== "sukses") {
+      tombol.disabled = false;
+      return toast(hasil.pesan || "Transaksi gagal dibatalkan.", true);
+    }
+
+    // Saldo dikembalikan di sisi pembeli dan disimpan di browser.
+    if (pembeli && pembeli.nama === struk.pembeli) {
+      pembeli.saldo += Number(struk.total_bayar || 0);
+    }
+    struk.status = "dibatalkan";
+    simpanDataLocal();
+    await muatProduk();
+
+    // Render ulang tab Riwayat agar tombol tidak bisa ditekan lagi.
+    const tabRiwayat = document.querySelector('.tab[data-tab="riwayat"]');
+    if (tabRiwayat) tabRiwayat.click();
+    toast("Transaksi berhasil dibatalkan. Stok dan saldo dikembalikan.");
+  } catch (err) {
+    tombol.disabled = false;
+    toast("Terjadi kesalahan saat membatalkan transaksi.", true);
+  }
+});
+
+$("#tutupStruk").onclick = () => {
+  strukAktif = null;
+  $("#dStruk").close();
+};
+
+// Membatalkan transaksi langsung dari tampilan struk.
+$("#batalkanTransaksiStruk").onclick = async () => {
+  if (!strukAktif || !strukAktif.id_transaksi) {
+    return toast("Data transaksi tidak ditemukan.", true);
+  }
+  if (!confirm("Yakin ingin membatalkan transaksi ini? Stok dan saldo akan dikembalikan.")) return;
+
+  const tombol = $("#batalkanTransaksiStruk");
+  tombol.disabled = true;
+  try {
+    const response = await fetch("/api/batalkan_transaksi", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id_transaksi: strukAktif.id_transaksi })
+    });
+    const hasil = await response.json();
+    if (!response.ok || hasil.status !== "sukses") {
+      return toast(hasil.pesan || "Transaksi gagal dibatalkan.", true);
+    }
+
+    if (pembeli && pembeli.nama === strukAktif.pembeli) {
+      pembeli.saldo += Number(strukAktif.total_bayar || 0);
+    }
+    strukAktif.status = "dibatalkan";
+    simpanDataLocal();
+    strukAktif = null;
+    $("#dStruk").close();
+    await muatProduk();
+    toast("Transaksi berhasil dibatalkan. Stok dan saldo dikembalikan.");
+  } catch (err) {
+    toast("Terjadi kesalahan saat membatalkan transaksi.", true);
+  } finally {
+    tombol.disabled = false;
+  }
+};
+
+// Menjalankan aplikasi saat halaman selesai dimuat
 document.addEventListener("DOMContentLoaded", () => {
   muatDataLocal();
   muatProduk();
-  if (!pembeli) setTimeout(bukaLogin, 100);
+
+  aturKolomTambahan();
+
+  if (!pembeli) {
+    setTimeout(bukaLogin, 100);
+  }
 });
 </script>
 </body>
